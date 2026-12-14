@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JobPilot</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <div class="brand">JobPilot</div>
+    <button id="settingsBtn" class="link" title="Settings">Settings</button>
+  </header>
+
+  <div class="notice">JobPilot fills and drafts. It never clicks Submit. Read every answer before you send.</div>
+
+  <section id="jobBox" class="card hidden">
+    <div id="jobTitle" class="job-title"></div>
+    <div id="jobMeta" class="muted"></div>
+    <div class="row">
+      <label for="cvVariant">CV to use</label>
+      <select id="cvVariant">
+        <option value="backend">Backend</option>
+        <option value="fullstack">Full-stack</option>
+      </select>
+      <span id="cvReason" class="muted small"></span>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="scanBtn" class="primary">Scan this page</button>
+    <button id="fillBtn" disabled>Fill my details</button>
+    <button id="draftBtn" disabled>Draft answers</button>
+    <button id="insertAllBtn" disabled>Insert all drafts</button>
+  </div>
+  <div id="status" class="status"></div>
+  <div id="permBox" class="card hidden">
+    <p>JobPilot isn't switched on for <b id="permHost"></b> yet.</p>
+    <button id="permBtn" class="primary">Allow on this site</button>
+  </div>
+
+  <div id="fields"></div>
+
+  <footer id="footer" class="hidden">
+    <button id="appliedBtn">I submitted it: log this application</button>
+  </footer>
+
+  <template id="rowTpl">
+    <div class="field">
+      <div class="field-head">
+        <span class="badge"></span>
+        <span class="label"></span>
+        <button class="link show" title="Show on page">Show</button>
+      </div>
+      <div class="hint muted small"></div>
+      <textarea class="value" rows="2"></textarea>
+      <div class="need hidden">
+        <div class="need-q"></div>
+        <input class="need-a" placeholder="Your answer (saved for next time)">
+        <button class="need-save">Save and redo</button>
+      </div>
+      <div class="field-actions">
+        <button class="insert">Insert</button>
+        <button class="redo">Redo with AI</button>
+        <button class="copy">Copy</button>
+        <span class="result small"></span>
+      </div>
+    </div>
+  </template>
+
+  <script src="../lib/fieldmatch.js"></script>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

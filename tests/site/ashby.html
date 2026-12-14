@@ -1,0 +1,24 @@
+<!doctype html><html><head><title>Beta Labs | Full Stack Engineer</title></head><body>
+<h1>Full Stack Engineer</h1>
+<main><div class="_descriptionText">Beta Labs is hiring a full-stack engineer to build React and TypeScript front ends with Node.js APIs. You will ship UI features end to end, work on dashboards and design systems, and collaborate with product. Experience with Next.js, Tailwind and REST APIs is a plus.</div></main>
+<form>
+ <div class="_fieldEntry"><label for="n">Name</label><input id="n" type="text"></div>
+ <div class="_fieldEntry"><label for="em">Email</label><input id="em" type="email"></div>
+ <div class="_fieldEntry"><label id="loclab">Current location</label>
+   <input id="loc" role="combobox" aria-autocomplete="list" aria-labelledby="loclab" aria-controls="lb">
+   <ul id="lb" role="listbox" style="display:none"></ul></div>
+ <fieldset class="_fieldEntry"><legend>Are you willing to relocate?</legend>
+   <label><input type="radio" name="rel" value="y"> Yes</label><label><input type="radio" name="rel" value="n"> No</label></fieldset>
+ <fieldset class="_fieldEntry"><legend>Notice period</legend>
+   <label><input type="radio" name="np" value="0"> Immediate</label><label><input type="radio" name="np" value="30"> 30 days</label><label><input type="radio" name="np" value="60"> 60+ days</label></fieldset>
+ <div class="_fieldEntry"><label for="yrs">Years of experience</label><select id="yrs"><option value="">Select</option><option>0-2 years</option><option>2-4 years</option><option>4+ years</option></select></div>
+ <div class="_fieldEntry"><label for="team">Which team interests you most?</label><select id="team"><option value="">Select</option><option>Payments</option><option>Growth</option><option>Infra</option></select></div>
+ <div class="_fieldEntry"><label for="cl">Cover letter</label><textarea id="cl" maxlength="1500"></textarea></div>
+ <div class="_fieldEntry"><label for="hard">Tell us about a hard technical problem you solved.</label><textarea id="hard"></textarea></div>
+</form>
+<script>
+const items=['Bengaluru, Karnataka, India','Mumbai, Maharashtra, India','Remote'];
+const inp=document.getElementById('loc'), lb=document.getElementById('lb');
+function render(q){lb.innerHTML='';items.filter(i=>i.toLowerCase().includes((q||'').toLowerCase().split(',')[0].trim())||!q).forEach(i=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=i;li.onclick=()=>{inp.value=i;lb.style.display='none';window.PICKED=i};lb.appendChild(li)});lb.style.display=lb.children.length?'block':'none'}
+inp.addEventListener('input',()=>render(inp.value));inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown')render(inp.value);if(e.key==='Escape')lb.style.display='none'});inp.addEventListener('mousedown',()=>render(inp.value));
+</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html><html><head><title>Acme - Backend Engineer</title><meta property="og:site_name" content="Acme"></head><body>
+<h1>Backend Engineer II</h1>
+<div id="content"><p>Acme builds payments infrastructure. You will design distributed systems and APIs in Python, work with Kafka and PostgreSQL, and own services end to end. 3+ years of backend experience. Bonus: experience with trading systems or FIX.</p><p>We value ownership, clear writing and fast iteration on reliable microservices.</p></div>
+<form id="application_form">
+ <div class="field"><label for="first_name">First Name *</label><input id="first_name" type="text" required></div>
+ <div class="field"><label for="last_name">Last Name *</label><input id="last_name" type="text" required></div>
+ <div class="field"><label for="email">Email *</label><input id="email" type="text"></div>
+ <div class="field"><label for="phone">Phone</label><input id="phone" type="text"></div>
+ <div class="field"><label>Resume/CV *</label><input id="resume" type="file" style="display:none"></div>
+ <div class="field"><label for="li">LinkedIn Profile</label><input id="li" type="text"></div>
+ <div class="field"><label for="web">Website</label><input id="web" type="text"></div>
+ <div class="field"><label for="auth">Are you legally authorized to work in India? *</label><select id="auth"><option>Select...</option><option>Yes</option><option>No</option></select></div>
+ <div class="field"><label for="sp">Will you now or in the future require visa sponsorship?</label><select id="sp"><option>Select...</option><option>Yes</option><option>No</option></select></div>
+ <div class="field"><label for="ctc">Expected CTC *</label><input id="ctc" type="text"></div>
+ <div class="field"><label for="why">Why do you want to join Acme? *</label><textarea id="why" maxlength="600"></textarea></div>
+ <div class="field"><label for="g">Gender</label><select id="g"><option>Select...</option><option>Male</option><option>Female</option><option>Decline</option></select></div>
+ <div class="field"><input id="consent" type="checkbox"><label for="consent">I agree to the privacy policy</label></div>
+ <button type="submit" id="submit">Submit application</button>
+</form>
+<script>window.events=[];document.getElementById('first_name').addEventListener('input',e=>events.push('input:'+e.target.value));document.getElementById('submit').addEventListener('click',()=>window.SUBMITTED=true);</script>
+</body></html>

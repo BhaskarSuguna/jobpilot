@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JobPilot settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>JobPilot settings</h1>
+    <p class="muted">Everything here is stored only in this browser. Answers are drafted by the AI provider you choose below.</p>
+
+    <section>
+      <h2>1. AI provider</h2>
+      <div class="grid">
+        <label for="provider">Provider</label>
+        <select id="provider"></select>
+        <label for="model">Model</label>
+        <input id="model" placeholder="">
+        <label for="apiKey">API key</label>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your key">
+        <label for="baseUrl">Base URL</label>
+        <input id="baseUrl" placeholder="Only for Ollama or other APIs">
+      </div>
+      <p id="providerNote" class="muted small"></p>
+      <button id="saveSettings" class="primary">Save</button>
+      <button id="testAi">Test the connection</button>
+      <span id="settingsMsg" class="msg"></span>
+    </section>
+
+    <section>
+      <h2>2. Your CV files</h2>
+      <p class="muted small">JobPilot attaches the right PDF to the upload field: backend CV for backend roles, full-stack CV for full-stack roles.</p>
+      <div class="grid">
+        <label for="cvBackend">Backend CV (PDF)</label>
+        <div><input id="cvBackend" type="file" accept="application/pdf"> <span id="cvBackendName" class="muted small"></span></div>
+        <label for="cvFullstack">Full-stack CV (PDF)</label>
+        <div><input id="cvFullstack" type="file" accept="application/pdf"> <span id="cvFullstackName" class="muted small"></span></div>
+      </div>
+      <span id="cvMsg" class="msg"></span>
+    </section>
+
+    <section>
+      <h2>3. Profile</h2>
+      <p class="muted small">Fixed answers JobPilot types for you. Fill in <b>currentCTC</b> and <b>expectedCTC</b> (for example "18 LPA") or it will ask you on each form.</p>
+      <textarea id="profile" rows="18" spellcheck="false"></textarea>
+      <button id="saveProfile" class="primary">Save profile</button>
+      <span id="profileMsg" class="msg"></span>
+    </section>
+
+    <section>
+      <h2>4. Facts you've taught it</h2>
+      <p class="muted small">Answers you gave when JobPilot asked for a missing fact. They're used in every future draft.</p>
+      <ul id="learned"></ul>
+    </section>
+
+    <section>
+      <h2>5. Story bank</h2>
+      <p class="muted small">The AI builds every written answer from these stories. Keep them true and specific.</p>
+      <textarea id="stories" rows="18"></textarea>
+      <button id="saveStories" class="primary">Save stories</button>
+      <span id="storiesMsg" class="msg"></span>
+    </section>
+
+    <section>
+      <h2>6. CV text the AI reads</h2>
+      <div class="two">
+        <div><label for="cvTextBackend">Backend CV text</label><textarea id="cvTextBackend" rows="12"></textarea></div>
+        <div><label for="cvTextFullstack">Full-stack CV text</label><textarea id="cvTextFullstack" rows="12"></textarea></div>
+      </div>
+      <button id="saveCvText" class="primary">Save CV text</button>
+      <span id="cvTextMsg" class="msg"></span>
+    </section>
+
+    <section>
+      <h2>7. Application log</h2>
+      <button id="exportCsv">Export as CSV</button>
+      <span class="muted small">Paste the CSV into your job tracker.</span>
+      <table id="logTable"><thead><tr><th>Date</th><th>Company</th><th>Role</th><th>CV</th><th>AI answers</th><th></th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section>
+      <h2>8. Start over</h2>
+      <button id="resetDefaults">Reset profile, stories and CV text to the originals</button>
+      <span id="resetMsg" class="msg"></span>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

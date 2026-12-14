@@ -1,0 +1,5 @@
+# Your own profile, stories and CV text. Never committed.
+data/personal/
+node_modules/
+*.zip
+.DS_Store
